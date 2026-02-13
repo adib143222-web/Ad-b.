@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be Mine, Canni 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; 
+            background: linear-gradient(135deg, #ffdef2 0%, #f8bbd0 100%);
+            font-family: 'Quicksand', sans-serif; overflow: hidden; 
+        }
+
+        /* Floating Background Hearts */
+        .bg-heart { position: absolute; color: rgba(255, 105, 180, 0.3); animation: float 6s ease-in infinite; z-index: 1; }
+        @keyframes float { 0% { transform: translateY(100vh) scale(0); opacity: 1; } 100% { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
+
+        .container { 
+            text-align: center; background: rgba(255, 255, 255, 0.9); 
+            padding: 30px; border-radius: 30px; 
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2); 
+            width: 85%; max-width: 400px; z-index: 10; border: 2px solid #ff80ab;
+        }
+
+        .media-box { 
+            width: 230px; height: 230px; margin: 0 auto 20px; 
+            border-radius: 20px; overflow: hidden; 
+            border: 5px solid #ff80ab; background: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        img, video { width: 100%; height: 100%; object-fit: cover; }
+
+        h1 { 
+            font-family: 'Dancing Script', cursive; font-size: 28px; 
+            color: #d81b60; margin-bottom: 20px; min-height: 70px;
+        }
+
+        .buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; align-items: center; min-height: 150px; }
+        
+        button { 
+            padding: 12px 28px; font-size: 18px; border: none; border-radius: 50px; 
+            cursor: pointer; font-weight: bold; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn { background: linear-gradient(45deg, #4caf50, #81c784); color: white; }
+        #noBtn { background: linear-gradient(45deg, #f44336, #ef5350); color: white; }
+        
+        button:hover { transform: scale(1.1); }
+
+        .footer-msg { font-family: 'Dancing Script', cursive; font-size: 22px; color: #ad1457; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="mainContainer">
+        <div class="media-box" id="mediaDisplay">
+            <img src="cat.jpg1" id="currentImg">
+        </div>
+        <h1 id="question">Will you be my Valentine, Canni? 💖</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="handleYes()">Yes</button>
+            <button id="noBtn" onclick="handleNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        // Start music on first click (Browser restriction handle)
+        document.body.addEventListener('click', function() {
+            const music = document.getElementById('bgMusic');
+            if (music.paused) music.play();
+        }, { once: true });
+
+        // Background heart generator
+        function createBgHearts() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.duration = Math.random() * 3 + 4 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createBgHearts, 500);
+
+        let noCount = 0;
+        const noMessages = ["No", "Are you sure? 🥺", "Think again! 🙄", "Please say Yes! 🙏"];
+
+        function handleNo() {
+            noCount++;
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const mediaDisplay = document.getElementById('mediaDisplay');
+
+            if (noCount === 1) {
+                mediaDisplay.innerHTML = `<video autoplay loop muted playsinline><source src="video2.mp4" type="video/mp4"></video>`;
+            } else if (noCount === 2) {
+                mediaDisplay.innerHTML = `<img src="cat.jpg3">`;
+            }
+
+            if (noCount < noMessages.length) {
+                noBtn.innerText = noMessages[noCount];
+            }
+
+            let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 25) + "px";
+            yesBtn.style.padding = (currentSize / 1.5) + "px " + (currentSize) + "px";
+        }
+
+        function handleYes() {
+            const container = document.getElementById('mainContainer');
+            container.innerHTML = `
+                <h1 style="font-size: 35px;">I knew it, Canni ❤️</h1>
+                <div class="media-box">
+                    <video autoplay loop playsinline>
+                        <source src="kiss.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="footer-msg">Happy Valentine's Day, My Love! 🌹</div>
+            `;
+            
+            // Final Heart Rain
+            for (let i = 0; i < 100; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '-20px';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.zIndex = '100';
+                heart.style.animation = `float ${Math.random() * 3 + 2}s linear forwards`;
+                document.body.appendChild(heart);
+            }
+        }
+    </script>
+</body>
+</html>
